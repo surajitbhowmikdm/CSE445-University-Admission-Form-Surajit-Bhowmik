@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>University Admission Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="center-body">
+
+<header class="top-header">
+    <div class="header-inner center-all">
+        <div class="logo-area center-all">
+            <div class="logo-circle"></div>
+            <div class="logo-text">
+                <h1 style="font-weight: bold; text-align: center;">University of Skill Enrichment & Technology</h1>
+                <p style="text-align: center; font-weight: bold;">Online Admission Form</p>
+            </div>
+        </div>
+
+       
+    </div>
+</header>
+
+<main>
+    <section class="form-section center-all-text">
+        <h2 style="font-weight: bold; text-align: center;">University Admission Form</h2>
+        <p class="subtitle" style="text-align: center; font-weight: bold;">
+            Please fill in all required fields (*) carefully before submitting your application.
+        </p>
+
+        <form>
+
+            <!-- Personal Information -->
+            <fieldset class="center-all-text">
+                <legend style="font-weight: bold;">Personal Information</legend>
+
+                <div class="form-row card-row">
+                    <label style="font-weight: bold;">Full Name *</label>
+                    <input type="text" required>
+                </div>
+
+                <div class="form-row card-row">
+                    <label style="font-weight: bold;">Date of Birth *</label>
+                    <input type="date" required>
+                </div>
+
+                <div class="form-row card-row">
+                    <label style="font-weight: bold;">Gender *</label>
+                    <div class="inline-options center-all">
+                        <label><input type="radio" name="gender" required> Male</label>
+                        <label><input type="radio" name="gender"> Female</label>
+                        <label><input type="radio" name="gender"> Other</label>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div class="form-row card-row">
+                        <label style="font-weight: bold;">Email *</label>
+                        <input type="email" required>
+                    </div>
+
+                    <div class="form-row card-row">
+                        <label style="font-weight: bold;">Phone Number *</label>
+                        <input type="tel" placeholder="+8801XXXXXXXXX" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Educational Background -->
+            <fieldset class="center-all-text">
+                <legend style="font-weight: bold;">Educational Background</legend>
+
+                <div class="form-row card-row">
+                    <label style="font-weight: bold;">School / College Name *</label>
+                    <input type="text" required>
+                </div>
+
+                <div class="two-col">
+                    <div class="form-row card-row">
+                        <label style="font-weight: bold;">Graduation Year *</label>
+                        <input type="number" min="2000" max="2035" required>
+                    </div>
+
+                    <div class="form-row card-row">
+                        <label style="font-weight: bold;">GPA / Percentage *</label>
+                        <input type="text" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Document Upload -->
+            <fieldset class="center-all-text">
+                <legend style="font-weight: bold;">Document Upload</legend>
+                <div class="form-row card-row">
+                    <label style="font-weight: bold;">Photo / Transcript *</label>
+                    <input type="file" accept=".jpg,.jpeg,.png,.pdf" required>
+                </div>
+            </fieldset>
+
+            <!-- Program Selection -->
+            <fieldset class="center-all-text">
+                <legend style="font-weight: bold;">Program Selection</legend>
+
+                <div class="form-row card-row">
+                    <label style="font-weight: bold;">Select Program *</label>
+                    <select required>
+                        <option value="">-- Choose --</option>
+                        <option>CSE</option>
+                        <option>EEE</option>
+                        <option>BBA</option>
+                        <option>LLB</option>
+                        <option>English</option>
+                    </select>
+                </div>
+
+                <div class="form-row card-row">
+                    <label style="font-weight: bold;">Preferred Study Shift</label>
+                    <div class="inline-options pill-options center-all">
+                        <label class="pill-item">
+                            <input type="checkbox">
+                            <span>Morning</span>
+                        </label>
+                        <label class="pill-item">
+                            <input type="checkbox">
+                            <span>Day</span>
+                        </label>
+                        <label class="pill-item">
+                            <input type="checkbox">
+                            <span>Evening</span>
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Personal Statement -->
+            <fieldset class="center-all-text">
+                <legend style="font-weight: bold;">
+                    Personal Statement
+                    <span class="section-toggle" id="statementToggle">Hide</span>
+                </legend>
+
+                <div class="form-row card-row" id="statementSection">
+                    <label style="font-weight: bold;">Write about yourself (max 500 words) *</label>
+                    <textarea rows="5" required></textarea>
+                </div>
+            </fieldset>
+
+            <!-- Buttons -->
+            <div class="form-actions center-all">
+                <button type="reset" class="btn-secondary">Reset</button>
+                <button type="submit" class="btn-primary">Submit</button>
+            </div>
+
+        </form>
+
+    </section>
+</main>
+
+<footer class="page-footer" style="text-align: center; font-weight: bold;">
+    <p>&copy; 2025 University of Skill Enrichment & Technology</p>
+</footer>
+
+<!-- Small JavaScript for toggles -->
+<script>
+    // Theme toggle (Light / Dark)
+    const themeToggle = document.getElementById('themeToggle');
+    const toggleLabel = themeToggle.querySelector('.toggle-label');
+
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        toggleLabel.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+    });
+
+    // Show/Hide personal statement section
+    const statementToggle = document.getElementById('statementToggle');
+    const statementSection = document.getElementById('statementSection');
+
+    statementToggle.addEventListener('click', () => {
+        statementSection.classList.toggle('collapsed');
+        const hidden = statementSection.classList.contains('collapsed');
+        statementToggle.textContent = hidden ? 'Show' : 'Hide';
+    });
+</script>
+
+</body>
+</html>
